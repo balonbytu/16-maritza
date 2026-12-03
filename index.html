@@ -1,0 +1,936 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink Birthday Story - Maritza Azizah</title>
+
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Georgia,serif;background:#ffe5ef;color:#98516f}
+button{font-family:inherit;cursor:pointer}
+.screen{display:none;position:fixed;inset:0;width:100%;height:100%;overflow:hidden;isolation:isolate}
+.screen.active{display:block}
+.background{background:linear-gradient(145deg,#ffe5ef,#f8cfe0,#fff1f6)}
+.decorations{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.falling{position:absolute;top:-45px;animation:fall linear infinite;opacity:.8}
+@keyframes fall{0%{transform:translate3d(0,-40px,0) rotate(0deg)}50%{transform:translate3d(25px,55vh,0) rotate(180deg)}100%{transform:translate3d(-15px,115vh,0) rotate(360deg)}}
+.falling-flower{position:relative;width:25px;height:25px}
+.falling-flower i{position:absolute;width:10px;height:13px;left:7.5px;top:0;border-radius:50%;background:linear-gradient(135deg,#fff4fa,#f58ab7);transform-origin:5px 12.5px}
+.falling-flower i:nth-child(1){transform:rotate(0deg)}
+.falling-flower i:nth-child(2){transform:rotate(72deg)}
+.falling-flower i:nth-child(3){transform:rotate(144deg)}
+.falling-flower i:nth-child(4){transform:rotate(216deg)}
+.falling-flower i:nth-child(5){transform:rotate(288deg)}
+.falling-flower:after{content:"";position:absolute;width:7px;height:7px;background:#f5c76c;border-radius:50%;top:9px;left:9px}
+.falling-heart{color:#e77da7;font-size:19px}
+
+/* INTRO */
+#intro{display:none;align-items:center;justify-content:center;text-align:center;padding:100px 15px 15px}
+#intro.active{display:flex}
+.intro-card{position:relative;z-index:4;width:100%;max-width:360px;padding:25px 18px;border-radius:25px;border:3px solid white;background:#fff9fc;box-shadow:0 8px 30px #c36f9844;animation:cardPulse 2.5s ease-in-out infinite}
+@keyframes cardPulse{0%,100%{transform:scale(1);box-shadow:0 8px 25px #c36f9844}50%{transform:scale(1.025);box-shadow:0 8px 35px #e77eaa88}}
+.intro-card h1{color:#ca6792;font-size:29px}
+.intro-card p{font-size:13px}
+.intro-name{font-size:11px;letter-spacing:3px;color:#ce79a0;margin-top:10px}
+.start-btn{background:#d9759e;border:2px solid white;color:white;border-radius:25px;padding:13px 30px;font-size:16px;margin-top:12px;animation:buttonPulse 1.8s infinite}
+@keyframes buttonPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.intro-character{position:absolute;top:5px;z-index:8;width:100px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;transition:transform .3s}
+.intro-character.kai{left:3%}
+.intro-character.jisung{right:3%}
+.intro-character img{width:85px;height:100px;object-fit:contain;filter:drop-shadow(0 5px 8px #a75c8044)}
+.intro-character span{font-size:12px;font-weight:bold;color:#b65d83}
+.intro-character.touched{animation:characterBounce .55s ease}
+@keyframes characterBounce{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-13px) scale(1.1)}}
+
+/* GAME */
+#game{background:linear-gradient(145deg,#ffe7f0,#f9d3e3,#fff2f7)}
+.top-info{position:absolute;top:8px;left:12px;right:12px;height:22px;display:flex;justify-content:space-between;font-size:12px;z-index:5}
+.progress{position:absolute;top:34px;left:8%;width:84%;height:5px;background:#ffffffa9;border-radius:20px;z-index:5}
+.progress-fill{height:100%;width:0;background:#d46f98;border-radius:20px;transition:width .3s}
+.character-area{position:absolute;top:48px;left:0;width:100%;height:108px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;z-index:5;pointer-events:none}
+.person{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;width:115px;height:100px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;opacity:.75;transition:.3s}
+.person.speaking{opacity:1;transform:scale(1.04);filter:drop-shadow(0 3px 7px #d875a077)}
+.person>div{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.character-real{display:block;width:100%;height:76px;object-fit:contain;object-position:center;border-radius:0;background:transparent}
+.person-name{font-size:13px;text-align:center;font-weight:bold;color:#b65d83;letter-spacing:1px;margin-top:1px}
+
+/* FOTO UTAMA 4:5 */
+.photo-position{position:absolute;top:155px;bottom:calc(clamp(190px,29vh,245px) + 48px);left:50%;transform:translateX(-50%);width:94vw;max-width:390px;display:flex;align-items:center;justify-content:center;z-index:3}
+.photo-frame{position:relative;width:auto;height:100%;aspect-ratio:4 / 5;max-width:100%;max-height:100%;padding:7px;border-radius:17px 7px 17px 7px;background:linear-gradient(135deg,#fff,#ffe4ef,#fff);border:3px solid #e7a4bd;box-shadow:0 9px 27px #b56d8d55;overflow:visible}
+.photo-frame:before{content:"";position:absolute;inset:5px;border:1px solid #e6a5c0;border-radius:11px 5px 11px 5px;pointer-events:none;z-index:3}
+.photo-frame img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;border-radius:9px;background:#f8dce8;position:relative;z-index:1}
+.photo-transition{position:absolute;inset:7px;border-radius:9px;background:linear-gradient(135deg,#ffe5ef 0%,#f8cfe0 35%,#fff1f6 65%,#f8cfe0 100%);opacity:0;z-index:2;pointer-events:none;overflow:hidden}
+.photo-frame.loading .photo-transition{opacity:1}
+.photo-frame.changing .photo-transition{animation:photoPink .85s ease-in-out forwards}
+.photo-frame.changing img{animation:photoReveal .85s ease-in-out}
+@keyframes photoPink{0%{opacity:0;transform:scale(.98)}25%{opacity:.95;transform:scale(1.015)}55%{opacity:.9;transform:scale(1.02)}100%{opacity:0;transform:scale(1)}}
+@keyframes photoReveal{0%{opacity:.3;transform:scale(.985)}45%{opacity:.65;transform:scale(1.005)}100%{opacity:1;transform:scale(1)}}
+
+/* TULISAN TRANSISI */
+.transition-name{
+position:absolute;
+inset:0;
+width:100%;
+padding:0 12px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:Georgia,serif;
+font-size:clamp(14px,4.2vw,22px);
+font-weight:bold;
+letter-spacing:1px;
+line-height:1.3;
+text-align:center;
+color:#c25f8d;
+text-shadow:0 1px 3px #fff,0 0 10px #fff;
+opacity:0;
+transform:translateY(8px) scale(.95);
+white-space:normal;
+overflow-wrap:normal;
+pointer-events:none
+}
+.photo-frame.loading .transition-name{opacity:1;transform:none}
+.photo-frame.changing .transition-name{animation:nameAppear .85s ease-in-out forwards}
+@keyframes nameAppear{
+0%{opacity:0;transform:translateY(8px) scale(.95)}
+25%{opacity:0;transform:translateY(5px) scale(.98)}
+42%{opacity:1;transform:translateY(0) scale(1)}
+62%{opacity:1;transform:translateY(0) scale(1)}
+85%{opacity:.3;transform:translateY(-5px) scale(1.02)}
+100%{opacity:0;transform:translateY(-9px) scale(1.04)}
+}
+
+/* VINE BORDER */
+.vine-border{position:absolute;width:calc(100% + 30px);height:calc(100% + 30px);left:-15px;top:-15px;z-index:4;pointer-events:none;overflow:visible}
+.vine-border path{fill:none;stroke:#d98eae;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.vine-border .leaf{fill:#fff4f8;stroke:#d98eae;stroke-width:1}
+.vine-border .flower-petal{fill:#fff4f8;stroke:#e59ab8;stroke-width:1}
+.vine-border .flower-center{fill:#f2bd73;stroke:#dfaa6b;stroke-width:.8}
+
+/* TOMBOL LOVE */
+.interaction-controls{position:absolute;bottom:calc(clamp(190px,29vh,245px) + 12px);left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:0 8px;z-index:11;pointer-events:none}
+.heart-btn{width:46px;height:46px;border-radius:50%;border:2px solid white;background:linear-gradient(145deg,#ffafd0,#df6599);color:white;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px #c15c8b66;pointer-events:auto;position:relative;overflow:visible;transition:transform .2s}
+.heart-btn:active{transform:scale(.8)}
+.heart-btn.active{animation:heartBeat .45s ease}
+@keyframes heartBeat{0%,100%{transform:scale(1)}35%{transform:scale(1.3)}65%{transform:scale(.9)}}
+.heart-pop{position:absolute;left:50%;top:50%;color:#ed6b9f;font-size:19px;pointer-events:none;animation:heartFloat 1s ease-out forwards}
+@keyframes heartFloat{0%{opacity:1;transform:translate(-50%,0) scale(.5)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),-65px) scale(1.4)}}
+
+/* DIALOG */
+.dialog-box{position:absolute;bottom:8px;left:3%;width:94%;height:clamp(190px,29vh,245px);padding:8px 11px 9px;background:#fffafd;border:2px solid #e4a1bd;border-radius:17px 7px 17px 7px;box-shadow:0 5px 20px #b76e8d55;z-index:10;display:flex;flex-direction:column;overflow:hidden}
+.dialog-box:before,.dialog-box:after{content:"❧";position:absolute;color:#c47b98;font-size:23px;z-index:4;background:#fffafd;line-height:18px}
+.dialog-box:before{top:-9px;left:9px}
+.dialog-box:after{bottom:-9px;right:9px;transform:rotate(180deg)}
+.dialog-profile{flex:1;min-height:0;display:block;overflow-y:auto;overflow-x:hidden;padding:7px 7px 5px;margin:0 0 4px;scrollbar-width:thin;scrollbar-color:#e4a1bd transparent}
+.dialog-profile img{float:left;position:static;width:83px;height:65px;object-fit:cover;object-position:center;margin:0 10px 6px 0;border-radius:12px 5px 12px 5px;background:linear-gradient(145deg,#ffe5ef,#f9c9dd);border:2px solid white;outline:1px solid #e4a1bd;box-shadow:0 3px 9px #b76e8d66;z-index:3}
+.speaker{display:block;width:auto;text-align:left;font-size:16px;font-weight:bold;color:#c25f8d;border:0;padding:0;margin:0 0 4px;line-height:1.4}
+.dialog-text{display:block;width:auto;min-height:0;overflow-wrap:anywhere;line-height:1.5;font-size:14px;padding:0 2px 7px 0;color:#98516f}
+.dialog-buttons{display:flex;justify-content:flex-end;gap:10px;flex-shrink:0;padding-top:4px}
+.dialog-buttons button{min-width:78px;padding:9px 15px;border-radius:20px;font-size:12px}
+.skip-btn{background:white;color:#bd648b;border:1px solid #d77da2}
+.next-btn{background:#d8759e;color:white;border:1px solid white}
+
+/* ENDING */
+#ending{display:none;background:#08050b;color:white;text-align:center;align-items:center;justify-content:flex-start;flex-direction:column;padding:12px 12px 22px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#ending.active{display:flex}
+#ending h1{color:#ff9bdc;text-shadow:0 0 12px #ff35bb;margin:5px 0}
+#ending .ending-subtitle{color:#e8b9d2;font-size:13px;letter-spacing:2px;margin:5px 0}
+#ending .ending-description{color:#c5a9ba;font-size:13px;margin-top:8px;margin-bottom:5px}
+.garden{width:min(95vw,420px);height:min(40vh,290px);min-height:160px;margin:4px auto;overflow:visible;flex-shrink:0}
+.garden svg{width:100%;height:100%;overflow:visible}
+.garden .stem-fill{fill:url(#stemGradient);stroke:#247b50;stroke-width:1;filter:drop-shadow(0 0 3px #287b4b66)}
+.garden .stem-vein{fill:none;stroke:#a2e49c;stroke-width:1.5;stroke-linecap:round;opacity:.8}
+.garden .leaf,.garden .flower{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.1);transition:opacity 1.5s ease,transform 1.5s ease}
+.garden.bloom .leaf,.garden.bloom .flower{opacity:1;transform:scale(1)}
+.garden .grass{opacity:0;transform-box:fill-box;transform-origin:bottom;transform:scaleY(.1);transition:opacity 1.5s ease,transform 1.8s ease}
+.garden.bloom .grass{opacity:1;transform:scaleY(1)}
+.garden.bloom .flower:nth-of-type(2){transition-delay:.5s}
+.garden.bloom .flower:nth-of-type(3){transition-delay:.9s}
+.garden.bloom .flower:nth-of-type(4){transition-delay:1.2s}
+.garden.bloom .flower:nth-of-type(5){transition-delay:1.5s}
+.garden.bloom .flower:nth-of-type(6){transition-delay:1.8s}
+.garden .petal-pink{fill:url(#pinkGradient);stroke:#d957a1;stroke-width:1.3}
+.garden .petal-purple{fill:url(#purpleGradient);stroke:#9657c6;stroke-width:1.3}
+.garden .petal-blue{fill:url(#blueGradient);stroke:#438bc7;stroke-width:1.3}
+.garden .petal-white{fill:url(#whiteGradient);stroke:#e5a9d1;stroke-width:1.3}
+.garden .center{fill:url(#centerGradient);stroke:#d99b39;stroke-width:1.5;filter:drop-shadow(0 0 5px #ffcf68)}
+.garden .center-dot{fill:#a96b27}
+.garden .grass-light{fill:#75d78d}
+.garden .grass-dark{fill:#268b58}
+.garden .grass-bright{fill:#a4e98a}
+.garden .leaf-light{fill:#83d994}
+.garden .leaf-dark{fill:#359b60}
+.garden .leaf-bright{fill:#b0e99a}
+#ending .start-btn{background:transparent;border:1px solid #ff75d4;color:#ff9bdc;box-shadow:0 0 12px #ff36b7}
+.bloom-btn{background:#d875b0;border:1px solid white;color:white;border-radius:25px;padding:12px 24px;font-size:14px;box-shadow:0 0 12px #ff36b7}
+.signature{margin-top:8px;margin-bottom:5px;padding:7px 20px;border-top:1px solid #d875b088;border-bottom:1px solid #d875b088;color:#ffafd5;font-size:12px;letter-spacing:3px;text-shadow:0 0 9px #ff69b4;opacity:.9}
+#ending .bloom-btn,#ending .start-btn{display:block;position:relative;z-index:5;flex-shrink:0;min-height:43px;width:min(85%,280px);margin:5px auto}
+
+/* LAYAR PENDEK */
+@media(max-height:650px){
+#intro{padding-top:90px}
+.intro-character{top:2px}
+.intro-character img{width:72px;height:83px}
+.character-area{top:42px;height:88px}
+.person{width:105px;height:85px}
+.character-real{height:65px}
+.photo-position{top:130px;bottom:calc(clamp(165px,31vh,205px) + 48px);width:94vw;max-width:350px}
+.dialog-box{height:clamp(165px,31vh,205px);bottom:5px}
+.dialog-profile{padding:5px 6px}
+.dialog-profile img{width:76px;height:55px}
+.speaker{font-size:15px}
+.dialog-text{font-size:13px;line-height:1.4}
+.garden{height:min(36vh,230px);min-height:140px;margin:3px auto}
+.signature{margin-top:5px}
+.interaction-controls{bottom:calc(clamp(165px,31vh,205px) + 12px)}
+}
+@media(max-width:360px){
+#intro{padding:90px 10px 10px}
+.intro-character{width:78px;top:2px}
+.intro-character img{width:68px;height:80px}
+.intro-character.kai{left:0}
+.intro-character.jisung{right:0}
+.intro-character span{font-size:10px}
+.intro-card{padding:20px 12px}
+.intro-card h1{font-size:25px}
+.character-area{padding:0 6px}
+.person{width:95px;height:78px}
+.character-real{height:60px}
+.person-name{font-size:11px}
+.photo-position{width:91vw;max-width:310px}
+.interaction-controls{padding:0 5px}
+.dialog-box{left:2%;width:96%;height:clamp(165px,30vh,205px);padding:7px 8px}
+.dialog-profile{padding:5px}
+.dialog-profile img{width:68px;height:52px;margin-right:8px}
+.dialog-text{font-size:12px;line-height:1.4}
+.speaker{font-size:14px}
+.heart-btn{width:40px;height:40px}
+.interaction-controls{bottom:calc(clamp(165px,30vh,205px) + 12px)}
+}
+@media(max-height:480px){
+#ending{padding-top:7px;padding-bottom:15px}
+#ending h1{font-size:22px}
+#ending .ending-subtitle{font-size:11px}
+#ending .ending-description{font-size:11px}
+.garden{height:170px;min-height:130px}
+.signature{margin:3px auto;padding:5px 15px}
+#ending .bloom-btn,#ending .start-btn{padding:9px 20px;margin:4px auto}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="birthdayMusic" src="assets/birthday-music.mp3" loop preload="auto"></audio>
+
+<!-- INTRO -->
+<section id="intro" class="screen background active">
+<div class="decorations" id="introDecorations"></div>
+
+<div class="intro-character kai" id="introKai" onclick="introTouch('Kai')">
+<img id="introKaiImage" src="assets/kai-real-happy.jpg" alt="Kai">
+<span>KAI ♡</span>
+</div>
+
+<div class="intro-character jisung" id="introJisung" onclick="introTouch('Jisung')">
+<img id="introJisungImage" src="assets/jisung-real-happy.jpg" alt="Jisung">
+<span>JISUNG ♡</span>
+</div>
+
+<div class="intro-card">
+<div style="font-size:45px">🌸💗🎀</div>
+<p>WELCOME TO YOUR SPECIAL STORY</p>
+<h1>Happy Birthday!</h1>
+<p>Maritza Azizah, hari ini adalah hari istimewamu.</p>
+<p>Kai dan Jisung sudah menunggu untuk merayakan hari spesial ini.</p>
+<p>Siap membuka cerita penuh kenangan?</p>
+<button class="start-btn" onclick="startGame()">Mulai Cerita ♡</button>
+<p style="font-size:11px;color:#c77b9c">Sentuh Kai atau Jisung untuk berinteraksi ♡</p>
+<div class="intro-name">MADE ESPECIALLY FOR MARITZA AZIZAH ♡</div>
+</div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="screen">
+<div class="decorations" id="gameDecorations"></div>
+
+<div class="top-info">
+<span>♡ Birthday Visual Novel</span>
+<span id="number">01 / 16</span>
+</div>
+
+<div class="progress">
+<div class="progress-fill" id="progress"></div>
+</div>
+
+<div class="character-area">
+<div class="person" id="kaiPerson">
+<div>
+<img class="character-real" id="kaiReal" src="assets/kai-real-happy.jpg" alt="Kai">
+<div class="person-name">KAI</div>
+</div>
+</div>
+<div class="person" id="jisungPerson">
+<div>
+<img class="character-real" id="jisungReal" src="assets/jisung-real-happy.jpg" alt="Jisung">
+<div class="person-name">JISUNG</div>
+</div>
+</div>
+</div>
+
+<!-- FOTO UTAMA -->
+<div class="photo-position">
+<div class="photo-frame" id="photoFrame">
+
+<svg class="vine-border" viewBox="0 0 400 300" preserveAspectRatio="none">
+<path d="M8 38 C35 35 38 15 62 19 C83 23 88 39 110 31 C132 23 146 10 165 17 C188 25 197 39 220 29 C245 17 257 12 279 21 C303 31 315 39 337 26 C358 14 374 25 392 38"/>
+<path d="M8 262 C35 265 40 285 63 279 C85 272 91 254 113 265 C135 276 147 291 168 280 C190 269 204 254 225 266 C249 279 263 288 283 276 C305 264 319 255 340 271 C360 284 377 269 392 262"/>
+<path d="M38 8 C28 32 17 48 27 70 C36 92 18 112 26 135 C34 158 17 178 27 201 C37 224 19 245 8 270"/>
+<path d="M27 70 Q10 65 13 49"/>
+<path d="M26 135 Q9 130 13 113"/>
+<path d="M27 201 Q9 196 13 180"/>
+<path d="M362 8 C372 32 383 48 373 70 C364 92 382 112 374 135 C366 158 383 178 373 201 C363 224 381 245 392 270"/>
+<path d="M373 70 Q390 65 387 49"/>
+<path d="M374 135 Q391 130 387 113"/>
+<path d="M373 201 Q391 196 387 180"/>
+
+<path class="leaf" d="M62 19 Q45 1 36 15 Q43 31 62 19Z"/>
+<path class="leaf" d="M110 31 Q106 10 124 9 Q134 23 110 31Z"/>
+<path class="leaf" d="M165 17 Q149 0 139 13 Q146 28 165 17Z"/>
+<path class="leaf" d="M220 29 Q219 7 237 9 Q244 25 220 29Z"/>
+<path class="leaf" d="M279 21 Q265 2 253 15 Q259 31 279 21Z"/>
+<path class="leaf" d="M337 26 Q338 7 355 13 Q359 27 337 26Z"/>
+<path class="leaf" d="M63 279 Q46 295 37 279 Q46 264 63 279Z"/>
+<path class="leaf" d="M113 265 Q108 286 126 288 Q137 276 113 265Z"/>
+<path class="leaf" d="M168 280 Q154 297 143 282 Q151 268 168 280Z"/>
+<path class="leaf" d="M225 266 Q221 289 239 289 Q249 275 225 266Z"/>
+<path class="leaf" d="M283 276 Q269 294 258 280 Q267 264 283 276Z"/>
+<path class="leaf" d="M340 271 Q343 291 359 283 Q366 268 340 271Z"/>
+<path class="leaf" d="M27 70 Q5 63 10 82 Q21 90 27 70Z"/>
+<path class="leaf" d="M26 135 Q5 128 10 148 Q22 155 26 135Z"/>
+<path class="leaf" d="M27 201 Q5 194 10 214 Q23 220 27 201Z"/>
+<path class="leaf" d="M373 70 Q395 63 390 82 Q379 90 373 70Z"/>
+<path class="leaf" d="M374 135 Q395 128 390 148 Q378 155 374 135Z"/>
+<path class="leaf" d="M373 201 Q391 194 390 214 Q377 220 373 201Z"/>
+
+<g transform="translate(62 19)">
+<ellipse class="flower-petal" cx="0" cy="-7" rx="4.5" ry="7"/>
+<ellipse class="flower-petal" cx="7" cy="-2" rx="4.5" ry="7" transform="rotate(72 7 -2)"/>
+<ellipse class="flower-petal" cx="4" cy="6" rx="4.5" ry="7" transform="rotate(144 4 6)"/>
+<ellipse class="flower-petal" cx="-5" cy="5" rx="4.5" ry="7" transform="rotate(216 -5 5)"/>
+<ellipse class="flower-petal" cx="-7" cy="-2" rx="4.5" ry="7" transform="rotate(288 -7 -2)"/>
+<circle class="flower-center" r="3"/>
+</g>
+<g transform="translate(279 21)">
+<ellipse class="flower-petal" cx="0" cy="-7" rx="4.5" ry="7"/>
+<ellipse class="flower-petal" cx="7" cy="-2" rx="4.5" ry="7" transform="rotate(72 7 -2)"/>
+<ellipse class="flower-petal" cx="4" cy="6" rx="4.5" ry="7" transform="rotate(144 4 6)"/>
+<ellipse class="flower-petal" cx="-5" cy="5" rx="4.5" ry="7" transform="rotate(216 -5 5)"/>
+<ellipse class="flower-petal" cx="-7" cy="-2" rx="4.5" ry="7" transform="rotate(288 -7 -2)"/>
+<circle class="flower-center" r="3"/>
+</g>
+<g transform="translate(113 265)">
+<ellipse class="flower-petal" cx="0" cy="-7" rx="4.5" ry="7"/>
+<ellipse class="flower-petal" cx="7" cy="-2" rx="4.5" ry="7" transform="rotate(72 7 -2)"/>
+<ellipse class="flower-petal" cx="4" cy="6" rx="4.5" ry="7" transform="rotate(144 4 6)"/>
+<ellipse class="flower-petal" cx="-5" cy="5" rx="4.5" ry="7" transform="rotate(216 -5 5)"/>
+<ellipse class="flower-petal" cx="-7" cy="-2" rx="4.5" ry="7" transform="rotate(288 -7 -2)"/>
+<circle class="flower-center" r="3"/>
+</g>
+<g transform="translate(283 276)">
+<ellipse class="flower-petal" cx="0" cy="-7" rx="4.5" ry="7"/>
+<ellipse class="flower-petal" cx="7" cy="-2" rx="4.5" ry="7" transform="rotate(72 7 -2)"/>
+<ellipse class="flower-petal" cx="4" cy="6" rx="4.5" ry="7" transform="rotate(144 4 6)"/>
+<ellipse class="flower-petal" cx="-5" cy="5" rx="4.5" ry="7" transform="rotate(216 -5 5)"/>
+<ellipse class="flower-petal" cx="-7" cy="-2" rx="4.5" ry="7" transform="rotate(288 -7 -2)"/>
+<circle class="flower-center" r="3"/>
+</g>
+<g transform="translate(27 135) scale(.75)">
+<ellipse class="flower-petal" cx="0" cy="-7" rx="4.5" ry="7"/>
+<ellipse class="flower-petal" cx="7" cy="-2" rx="4.5" ry="7" transform="rotate(72 7 -2)"/>
+<ellipse class="flower-petal" cx="4" cy="6" rx="4.5" ry="7" transform="rotate(144 4 6)"/>
+<ellipse class="flower-petal" cx="-5" cy="5" rx="4.5" ry="7" transform="rotate(216 -5 5)"/>
+<ellipse class="flower-petal" cx="-7" cy="-2" rx="4.5" ry="7" transform="rotate(288 -7 -2)"/>
+<circle class="flower-center" r="3"/>
+</g>
+<g transform="translate(373 135) scale(.75)">
+<ellipse class="flower-petal" cx="0" cy="-7" rx="4.5" ry="7"/>
+<ellipse class="flower-petal" cx="7" cy="-2" rx="4.5" ry="7" transform="rotate(72 7 -2)"/>
+<ellipse class="flower-petal" cx="4" cy="6" rx="4.5" ry="7" transform="rotate(144 4 6)"/>
+<ellipse class="flower-petal" cx="-5" cy="5" rx="4.5" ry="7" transform="rotate(216 -5 5)"/>
+<ellipse class="flower-petal" cx="-7" cy="-2" rx="4.5" ry="7" transform="rotate(288 -7 -2)"/>
+<circle class="flower-center" r="3"/>
+</g>
+</svg>
+
+<span class="photo-transition">
+<span class="transition-name">Maritza Azizah ♡</span>
+</span>
+
+<img id="photo" src="https://drive.google.com/thumbnail?id=1GMDar_CQIc10ceDq283JnI931PYQvJdU&sz=w1000" alt="Foto Maritza">
+</div>
+</div>
+
+<!-- TOMBOL LOVE -->
+<div class="interaction-controls">
+<button class="heart-btn" id="kaiHeart" onclick="touchCharacter('Kai',this)">♡</button>
+<button class="heart-btn" id="jisungHeart" onclick="touchCharacter('Jisung',this)">♡</button>
+</div>
+
+<!-- DIALOG -->
+<div class="dialog-box">
+<div class="dialog-profile">
+<img id="dialogAnimeProfile" src="assets/kai-anime-happy.jpg" alt="Karakter">
+<div class="speaker" id="speaker">Kai ♡</div>
+<div class="dialog-text" id="dialog">Selamat datang!</div>
+</div>
+<div class="dialog-buttons">
+<button class="skip-btn" onclick="skipText()">Skip</button>
+<button class="next-btn" onclick="nextSlide()">Lanjut ➜</button>
+</div>
+</div>
+</section>
+
+<!-- ENDING -->
+<section id="ending" class="screen">
+<p class="ending-subtitle">♡ A SPECIAL GIFT ♡</p>
+<h1>For You</h1>
+<p class="ending-description">Sentuh tombol untuk melihat bunga bermekaran.</p>
+
+<div class="garden" id="garden">
+<svg viewBox="0 0 360 340">
+<defs>
+<linearGradient id="stemGradient" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" stop-color="#247b50"/>
+<stop offset="45%" stop-color="#83d994"/>
+<stop offset="100%" stop-color="#328e58"/>
+</linearGradient>
+<linearGradient id="pinkGradient" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#fff0fa"/>
+<stop offset="45%" stop-color="#ff91ce"/>
+<stop offset="100%" stop-color="#d93e96"/>
+</linearGradient>
+<linearGradient id="purpleGradient" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#f3d7ff"/>
+<stop offset="50%" stop-color="#bd80ed"/>
+<stop offset="100%" stop-color="#8145b9"/>
+</linearGradient>
+<linearGradient id="blueGradient" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#e3f8ff"/>
+<stop offset="50%" stop-color="#76caff"/>
+<stop offset="100%" stop-color="#347bc9"/>
+</linearGradient>
+<linearGradient id="whiteGradient" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="60%" stop-color="#ffd5ec"/>
+<stop offset="100%" stop-color="#ec8bbd"/>
+</linearGradient>
+<radialGradient id="centerGradient">
+<stop offset="0%" stop-color="#fff5ae"/>
+<stop offset="70%" stop-color="#ffc94e"/>
+<stop offset="100%" stop-color="#df8d25"/>
+</radialGradient>
+</defs>
+
+<g class="grass">
+<path class="grass-dark" d="M0 325 Q12 275 25 244 Q24 292 35 325Z"/>
+<path class="grass-light" d="M17 325 Q35 270 48 252 Q44 297 51 325Z"/>
+<path class="grass-dark" d="M40 325 Q52 280 66 267 Q61 303 73 325Z"/>
+<path class="grass-bright" d="M75 325 Q83 270 100 251 Q94 302 108 325Z"/>
+<path class="grass-dark" d="M105 325 Q115 280 129 267 Q126 303 139 325Z"/>
+<path class="grass-light" d="M140 325 Q150 276 165 253 Q160 301 174 325Z"/>
+<path class="grass-bright" d="M175 325 Q186 270 200 249 Q195 301 209 325Z"/>
+<path class="grass-dark" d="M210 325 Q220 277 235 260 Q229 303 245 325Z"/>
+<path class="grass-light" d="M244 325 Q257 273 270 252 Q264 301 280 325Z"/>
+<path class="grass-dark" d="M275 325 Q287 280 301 260 Q296 304 310 325Z"/>
+<path class="grass-bright" d="M303 325 Q319 270 334 246 Q328 302 345 325Z"/>
+<path class="grass-dark" d="M330 325 Q340 285 356 266 L360 325Z"/>
+</g>
+
+<g>
+<path class="stem-fill" d="M174 310 C174 260 170 215 174 175 C176 145 174 115 177 91 Q180 82 183 91 C185 125 184 151 186 178 C190 222 184 270 187 310Z"/>
+<path class="stem-fill" d="M174 274 C148 244 112 208 66 151 Q62 145 68 141 Q75 139 79 147 C112 185 151 216 181 251Z"/>
+<path class="stem-fill" d="M182 273 C213 237 254 194 287 145 Q292 140 297 145 Q300 150 294 157 C264 205 225 245 187 280Z"/>
+<path class="stem-fill" d="M176 236 C157 211 141 179 127 143 Q126 136 132 134 Q137 135 140 143 C151 177 164 202 181 224Z"/>
+<path class="stem-fill" d="M183 235 C202 204 217 174 227 142 Q231 135 236 139 Q240 143 236 150 C224 183 208 216 188 244Z"/>
+</g>
+
+<g>
+<path class="stem-vein" d="M180 300 Q178 220 180 100"/>
+<path class="stem-vein" d="M177 263 Q130 205 75 150"/>
+<path class="stem-vein" d="M184 260 Q245 200 290 150"/>
+</g>
+
+<g class="leaf">
+<path class="leaf-dark" d="M157 244 C117 250 90 225 92 196 C126 195 153 213 157 244Z"/>
+<path class="leaf-light" d="M157 244 C133 222 111 211 92 196 C121 203 145 217 157 244Z"/>
+<path class="leaf-dark" d="M150 207 C119 207 105 187 110 166 C137 169 151 187 150 207Z"/>
+<path class="leaf-bright" d="M150 207 Q128 184 110 166 Q143 181 150 207Z"/>
+<path class="leaf-light" d="M139 226 Q106 220 96 239 Q120 253 139 226Z"/>
+</g>
+
+<g class="leaf">
+<path class="leaf-dark" d="M197 249 C235 252 265 226 265 197 C232 197 204 218 197 249Z"/>
+<path class="leaf-light" d="M197 249 Q231 213 265 197 Q220 210 197 249Z"/>
+<path class="leaf-dark" d="M211 207 C240 204 255 184 250 163 C225 168 211 185 211 207Z"/>
+<path class="leaf-bright" d="M211 207 Q235 181 250 163 Q220 179 211 207Z"/>
+<path class="leaf-light" d="M219 235 Q250 217 268 235 Q245 255 219 235Z"/>
+</g>
+
+<g class="leaf">
+<path class="leaf-light" d="M176 290 Q139 267 130 286 Q147 307 176 290Z"/>
+<path class="leaf-dark" d="M184 292 Q216 265 233 282 Q221 305 184 292Z"/>
+<path class="leaf-bright" d="M180 304 Q153 289 147 306 Q163 322 180 304Z"/>
+</g>
+
+<g class="flower">
+<g class="petal-pink">
+<ellipse cx="180" cy="65" rx="14" ry="31"/>
+<ellipse cx="180" cy="65" rx="14" ry="31" transform="rotate(45 180 94)"/>
+<ellipse cx="180" cy="65" rx="14" ry="31" transform="rotate(90 180 94)"/>
+<ellipse cx="180" cy="65" rx="14" ry="31" transform="rotate(135 180 94)"/>
+<ellipse cx="180" cy="65" rx="14" ry="31" transform="rotate(180 180 94)"/>
+<ellipse cx="180" cy="65" rx="14" ry="31" transform="rotate(225 180 94)"/>
+<ellipse cx="180" cy="65" rx="14" ry="31" transform="rotate(270 180 94)"/>
+<ellipse cx="180" cy="65" rx="14" ry="31" transform="rotate(315 180 94)"/>
+</g>
+<g class="petal-white">
+<ellipse cx="180" cy="75" rx="8" ry="19"/>
+<ellipse cx="180" cy="75" rx="8" ry="19" transform="rotate(60 180 94)"/>
+<ellipse cx="180" cy="75" rx="8" ry="19" transform="rotate(120 180 94)"/>
+<ellipse cx="180" cy="75" rx="8" ry="19" transform="rotate(180 180 94)"/>
+<ellipse cx="180" cy="75" rx="8" ry="19" transform="rotate(240 180 94)"/>
+<ellipse cx="180" cy="75" rx="8" ry="19" transform="rotate(300 180 94)"/>
+</g>
+<circle class="center" cx="180" cy="94" r="13"/>
+<circle class="center-dot" cx="176" cy="90" r="2"/>
+<circle class="center-dot" cx="185" cy="96" r="2"/>
+<circle class="center-dot" cx="178" cy="100" r="2"/>
+</g>
+
+<g class="flower">
+<g class="petal-purple">
+<ellipse cx="70" cy="125" rx="12" ry="25"/>
+<ellipse cx="70" cy="125" rx="12" ry="25" transform="rotate(60 70 150)"/>
+<ellipse cx="70" cy="125" rx="12" ry="25" transform="rotate(120 70 150)"/>
+<ellipse cx="70" cy="125" rx="12" ry="25" transform="rotate(180 70 150)"/>
+<ellipse cx="70" cy="125" rx="12" ry="25" transform="rotate(240 70 150)"/>
+<ellipse cx="70" cy="125" rx="12" ry="25" transform="rotate(300 70 150)"/>
+</g>
+<circle class="center" cx="70" cy="150" r="10"/>
+</g>
+
+<g class="flower">
+<g class="petal-blue">
+<ellipse cx="290" cy="120" rx="12" ry="26"/>
+<ellipse cx="290" cy="120" rx="12" ry="26" transform="rotate(60 290 145)"/>
+<ellipse cx="290" cy="120" rx="12" ry="26" transform="rotate(120 290 145)"/>
+<ellipse cx="290" cy="120" rx="12" ry="26" transform="rotate(180 290 145)"/>
+<ellipse cx="290" cy="120" rx="12" ry="26" transform="rotate(240 290 145)"/>
+<ellipse cx="290" cy="120" rx="12" ry="26" transform="rotate(300 290 145)"/>
+</g>
+<circle class="center" cx="290" cy="145" r="10"/>
+</g>
+
+<g class="flower">
+<g class="petal-white">
+<ellipse cx="120" cy="126" rx="9" ry="20"/>
+<ellipse cx="120" cy="126" rx="9" ry="20" transform="rotate(72 120 146)"/>
+<ellipse cx="120" cy="126" rx="9" ry="20" transform="rotate(144 120 146)"/>
+<ellipse cx="120" cy="126" rx="9" ry="20" transform="rotate(216 120 146)"/>
+<ellipse cx="120" cy="126" rx="9" ry="20" transform="rotate(288 120 146)"/>
+</g>
+<circle class="center" cx="120" cy="146" r="7"/>
+</g>
+
+<g class="flower">
+<g class="petal-pink">
+<ellipse cx="240" cy="124" rx="9" ry="20"/>
+<ellipse cx="240" cy="124" rx="9" ry="20" transform="rotate(72 240 144)"/>
+<ellipse cx="240" cy="124" rx="9" ry="20" transform="rotate(144 240 144)"/>
+<ellipse cx="240" cy="124" rx="9" ry="20" transform="rotate(216 240 144)"/>
+<ellipse cx="240" cy="124" rx="9" ry="20" transform="rotate(288 240 144)"/>
+</g>
+<circle class="center" cx="240" cy="144" r="7"/>
+</g>
+
+<g class="grass">
+<path class="grass-dark" d="M0 340 Q12 290 23 275 Q22 315 35 340Z"/>
+<path class="grass-light" d="M20 340 Q40 295 50 282 Q46 320 60 340Z"/>
+<path class="grass-bright" d="M48 340 Q61 303 76 291 Q69 326 84 340Z"/>
+<path class="grass-dark" d="M85 340 Q96 300 111 286 Q104 325 120 340Z"/>
+<path class="grass-light" d="M120 340 Q133 302 148 291 Q140 326 157 340Z"/>
+<path class="grass-dark" d="M160 340 Q173 294 184 281 Q180 320 196 340Z"/>
+<path class="grass-bright" d="M195 340 Q210 301 224 287 Q219 326 235 340Z"/>
+<path class="grass-dark" d="M232 340 Q246 300 261 284 Q253 326 272 340Z"/>
+<path class="grass-light" d="M268 340 Q281 300 295 289 Q289 325 305 340Z"/>
+<path class="grass-bright" d="M305 340 Q322 293 336 277 Q332 322 348 340Z"/>
+<path class="grass-dark" d="M340 340 Q347 305 360 292 L360 340Z"/>
+</g>
+</svg>
+</div>
+
+<h2 id="flowerTitle" style="color:#ff9bdc">A Flower For You ♡</h2>
+<p id="flowerText" class="ending-description">Sebuah bunga kecil untukmu.</p>
+<div class="signature">FROM BYTU ♡</div>
+<button class="bloom-btn" onclick="bloomFlower()">Mekarkan Bunga 🌸</button>
+<button class="start-btn" onclick="location.reload()">Main Lagi ♡</button>
+</section>
+
+<script>
+/* ===================================
+   16 FOTO GOOGLE DRIVE
+=================================== */
+
+const photoIDs = [
+"1GMDar_CQIc10ceDq283JnI931PYQvJdU",
+"1Iq7fHbhjoxoy4JhDgCj2DzsiObNMK2aI",
+"1V39i9__mkYz8lnq0Bz8ugEnCgeOP-NgY",
+"13awB8sk57qujnLZcwBxc0MXT1YdLZm73",
+"1GC_4OJfctwDiK8B804g6GlMyEa7AWPWR",
+"13rQtoltLvZhO5-GfstI45w12PGnieKFV",
+"1gmKjlMoriOeEnyZU0wdHVm9wchbs4ufI",
+"1JMvXH27FcqQ_0obTwvlRpcWVoI0Vedjm",
+"1u6nIGe3pdE5uu86RGkbM4XfwaKZ6xQTp",
+"1dP6QLDXXUlsHhA3QB0gxGBKYKD4gS4va",
+"1r-GZ_6hmqaiM5hE7f2qkK7SNeIP8sffs",
+"1W3p7vLEoylx8hg0S2wzxU4KtGr7z_3a0",
+"13QlqIJeAt0JC0EZyZIOnkOC_mdkdQs_j",
+"1TNT5AosIC-l8st19Ne6KqusXfIx2qtLK",
+"1zIiVmRxVH-024TsAyxhDanIL3cEvKOix",
+"17MbC-8nTIcSWrZz2gqUuteNm257RdIKh"
+];
+
+const photos = photoIDs.map(id =>
+"https://drive.google.com/thumbnail?id=" + id + "&sz=w1000"
+);
+
+/* DEKORASI */
+function createDecorations(containerId){
+const container=document.getElementById(containerId);
+for(let i=0;i<28;i++){
+const el=document.createElement("div");
+el.className="falling";
+if(i%3===0){
+el.innerHTML='<div class="falling-flower"><i></i><i></i><i></i><i></i><i></i></div>';
+}else{
+el.innerHTML='<div class="falling-heart">'+(i%2===0?"♡":"♥")+'</div>';
+}
+el.style.left=Math.random()*100+"%";
+el.style.animationDuration=(9+Math.random()*10)+"s";
+el.style.animationDelay=(-Math.random()*18)+"s";
+container.appendChild(el);
+}
+}
+createDecorations("introDecorations");
+createDecorations("gameDecorations");
+
+const expressions=["happy","wink","surprised","serious"];
+let kaiExpression=0;
+let jisungExpression=0;
+let dialogExpressionTimer=null;
+let dialogExpressionIndex=0;
+
+/* FOTO KARAKTER */
+function updatePortrait(name,expression){
+if(name==="Kai"){
+document.getElementById("introKaiImage").src="assets/kai-real-"+expression+".jpg";
+document.getElementById("kaiReal").src="assets/kai-real-"+expression+".jpg";
+}else{
+document.getElementById("introJisungImage").src="assets/jisung-real-"+expression+".jpg";
+document.getElementById("jisungReal").src="assets/jisung-real-"+expression+".jpg";
+}
+}
+
+/* PROFIL DIALOG OTOMATIS */
+function startDialogAutoChange(name,initialExpression){
+clearInterval(dialogExpressionTimer);
+dialogExpressionIndex=expressions.indexOf(initialExpression);
+if(dialogExpressionIndex<0)dialogExpressionIndex=0;
+const profile=document.getElementById("dialogAnimeProfile");
+const prefix=name.toLowerCase();
+profile.src="assets/"+prefix+"-anime-"+expressions[dialogExpressionIndex]+".jpg";
+dialogExpressionTimer=setInterval(function(){
+dialogExpressionIndex=(dialogExpressionIndex+1)%expressions.length;
+profile.src="assets/"+prefix+"-anime-"+expressions[dialogExpressionIndex]+".jpg";
+},1000);
+}
+
+/* INTERAKSI INTRO */
+function introTouch(name){
+let index;
+if(name==="Kai"){
+kaiExpression=(kaiExpression+1)%expressions.length;
+index=kaiExpression;
+const el=document.getElementById("introKai");
+el.classList.remove("touched");
+void el.offsetWidth;
+el.classList.add("touched");
+}else{
+jisungExpression=(jisungExpression+1)%expressions.length;
+index=jisungExpression;
+const el=document.getElementById("introJisung");
+el.classList.remove("touched");
+void el.offsetWidth;
+el.classList.add("touched");
+}
+updatePortrait(name,expressions[index]);
+}
+
+/* TOMBOL LOVE */
+function touchCharacter(name,button){
+let index;
+if(name==="Kai"){
+kaiExpression=(kaiExpression+1)%expressions.length;
+index=kaiExpression;
+document.getElementById("kaiPerson").classList.add("speaking");
+document.getElementById("jisungPerson").classList.remove("speaking");
+}else{
+jisungExpression=(jisungExpression+1)%expressions.length;
+index=jisungExpression;
+document.getElementById("jisungPerson").classList.add("speaking");
+document.getElementById("kaiPerson").classList.remove("speaking");
+}
+updatePortrait(name,expressions[index]);
+button.classList.remove("active");
+void button.offsetWidth;
+button.classList.add("active");
+for(let i=0;i<4;i++){
+const heart=document.createElement("span");
+heart.className="heart-pop";
+heart.textContent=i%2===0?"♥":"♡";
+heart.style.setProperty("--x",(Math.random()*70-35)+"px");
+button.appendChild(heart);
+setTimeout(()=>heart.remove(),1100);
+}
+}
+
+/* 16 CERITA KAI DAN JISUNG */
+const stories=[
+["Kai","happy","Annyeong, Maritzaaa~ Eoh? Kamu tahu hari ini tanggal berapa? It's the 16th! Dan sepertinya ada seseorang yang harus jadi pusat perhatian hari ini.xixixixi~ ♡"],
+["Jisung","happy","Eumm... saengil chukahae, Maritza! Aku agak bingung mau bilang apa, tapi... semoga hari ini menyenangkan buat kamu. Jinjja!"],
+["Kai","surprised","Aigoo, birthday girl~ Jangan pasang wajah sedih begitu. Hari ini kamu harus banyak senyum, arasseo? I want to see that pretty smile!"],
+["Jisung","wink","16th day, 16th smile... Hehe, kedengarannya agak cheesy, ya? Tapi nggak apa-apa, kan? Hari ini memang tentang kamu."],
+["Kai","happy","Maritza, jalhaesseo! Kamu sudah melakukan yang terbaik sampai hari ini. Jangan terlalu keras sama diri sendiri. Take a little rest, okay?"],
+["Jisung","happy","Eotteoke... Aku harap kamu nggak terlalu sering overthinking. Gwaenchana, semuanya nggak harus sempurna. Pelan-pelan aja, ya."],
+["Kai","wink","Yahhh, Maritza! Kenapa harus secantik ini di hari ulang tahunmu? Daebak~ You're stealing the spotlight today!"],
+["Jisung","surprised","xixixi, kalau boleh jujur, aku punya satu harapan. Semoga kamu selalu punya alasan untuk tertawa, bahkan di hari yang paling melelahkan. Uri, fighting!"],
+["Kai","happy","Listen carefully, Maritza~ Kamu nggak perlu menjadi orang lain supaya disukai. Just be yourself. That's already beautiful."],
+["Jisung","happy","Maritza-ya... Jangan lupa makan, jangan tidur terlalu larut, dan jangan lupa bahagia. Eum... itu saja. xixixi."],
+["Kai","serious","You did well, Maritza. I'm proud of you. Kamu sudah hebat, bahkan ketika kamu sendiri belum menyadarinya."],
+["Jisung","happy","Uri cheoncheonhi gaja. Kita pelan-pelan saja, ya? Kalau suatu hari kamu merasa lelah, ingatlah bahwa kamu tidak harus selalu kuat."],
+["Kai","happy","Oneuldo sugohaesseo! Terima kasih sudah bertahan sejauh ini. Jangan pernah meremehkan dirimu sendiri. You deserve good things."],
+["Jisung","wink","Make a wish, Maritza~ Eumm... jangan kasih tahu siapa-siapa, ya. Semoga semua doa kecilmu suatu hari menjadi kenyataan."],
+["Kai","happy","Geurae, one more thing! Kamu special in your own way. Jangan berhenti menjadi dirimu sendiri. Keep shining, pretty girl~"],
+["Jisung","happy","Saengil chukahae, Maritza Azizah! Semoga usia barumu dipenuhi tawa, kebahagiaan, mimpi yang tercapai, dan orang-orang yang tulus menyayangimu. Kai: Keep smiling, pretty girl~ Jisung: And... don't forget to be happy, okay? Saranghae! ♡"]
+];
+
+let current=0;
+let timer=null;
+let typing=false;
+let photoLoadToken=0;
+
+/* PINDAH HALAMAN */
+function showScreen(id){
+document.querySelectorAll(".screen").forEach(el=>el.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+/* MULAI CERITA DAN MUSIK */
+function startGame(){
+clearInterval(timer);
+clearInterval(dialogExpressionTimer);
+current=0;
+showScreen("game");
+const music=document.getElementById("birthdayMusic");
+music.volume=0.35;
+music.play().catch(()=>{});
+renderSlide();
+}
+
+/* PROFIL PEMBICARA */
+function setCharacter(name,expression){
+const kai=name==="Kai";
+document.getElementById("kaiPerson").classList.toggle("speaking",kai);
+document.getElementById("jisungPerson").classList.toggle("speaking",!kai);
+updatePortrait(name,expression);
+}
+
+/* MEMUAT FOTO SEBELUM DITAMPILKAN */
+function preloadPhoto(photoID){
+const sources=[
+"https://drive.google.com/thumbnail?id="+photoID+"&sz=w1000",
+"https://drive.google.com/uc?export=view&id="+photoID,
+"https://lh3.googleusercontent.com/d/"+photoID
+];
+
+return new Promise(resolve=>{
+let index=0;
+
+function tryNext(){
+if(index>=sources.length){
+resolve(null);
+return;
+}
+
+const img=new Image();
+
+img.onload=function(){
+resolve(sources[index]);
+};
+
+img.onerror=function(){
+index++;
+tryNext();
+};
+
+img.src=sources[index];
+}
+
+tryNext();
+});
+}
+
+/* TAMPILKAN SLIDE */
+async function renderSlide(){
+const story=stories[current];
+const slideNumber=current+1;
+
+document.getElementById("number").textContent=
+String(slideNumber).padStart(2,"0")+" / "+stories.length;
+
+document.getElementById("progress").style.width=
+(slideNumber/stories.length*100)+"%";
+
+const photoFrame=document.getElementById("photoFrame");
+const photo=document.getElementById("photo");
+const photoID=photoIDs[current];
+
+/* TOKEN MENCEGAH FOTO SLIDE LAMA MENIMPA SLIDE BARU */
+const token=++photoLoadToken;
+
+/* TUTUP FOTO LAMA SELAMA FOTO BARU DIMUAT */
+photoFrame.classList.remove("changing");
+photoFrame.classList.add("loading");
+
+photo.alt="Foto kenangan "+slideNumber;
+
+/* PERBARUI DIALOG DAN KARAKTER */
+document.getElementById("speaker").textContent=story[0]+" ♡";
+setCharacter(story[0],story[1]);
+startDialogAutoChange(story[0],story[1]);
+typeText(story[2]);
+document.querySelector(".dialog-profile").scrollTop=0;
+
+/* TUNGGU FOTO GOOGLE DRIVE SELESAI DIMUAT */
+const loadedSource=await preloadPhoto(photoID);
+
+/* ABAIKAN HASIL JIKA PENGGUNA SUDAH PINDAH SLIDE */
+if(token!==photoLoadToken)return;
+
+/* JIKA SEMUA TAUTAN GAGAL */
+if(!loadedSource){
+photoFrame.classList.remove("loading");
+photo.alt="Foto "+slideNumber+" tidak dapat dimuat. Periksa akses Google Drive.";
+return;
+}
+
+/* PASANG FOTO YANG SUDAH BERHASIL DIMUAT */
+photo.onload=function(){
+if(token!==photoLoadToken)return;
+
+photo.onload=null;
+photo.onerror=null;
+
+/* HILANGKAN PENUTUP DAN JALANKAN ANIMASI */
+photoFrame.classList.remove("loading");
+photoFrame.classList.remove("changing");
+void photoFrame.offsetWidth;
+photoFrame.classList.add("changing");
+
+setTimeout(()=>{
+if(token===photoLoadToken){
+photoFrame.classList.remove("changing");
+}
+},900);
+};
+
+photo.onerror=function(){
+if(token!==photoLoadToken)return;
+photo.onload=null;
+photo.onerror=null;
+photoFrame.classList.remove("loading");
+photo.alt="Foto "+slideNumber+" tidak dapat ditampilkan.";
+};
+
+photo.src=loadedSource;
+
+/* TANGANI FOTO YANG SUDAH ADA DI CACHE */
+if(photo.complete && photo.naturalWidth>0){
+photo.onload();
+}
+}
+
+/* EFEK MENGETIK */
+function typeText(message){
+clearInterval(timer);
+const dialog=document.getElementById("dialog");
+dialog.textContent="";
+let index=0;
+typing=true;
+
+timer=setInterval(function(){
+dialog.textContent+=message.charAt(index);
+index++;
+if(index>=message.length){
+clearInterval(timer);
+typing=false;
+}
+},30);
+}
+
+/* SKIP */
+function skipText(){
+if(!typing)return;
+clearInterval(timer);
+document.getElementById("dialog").textContent=stories[current][2];
+typing=false;
+}
+
+/* LANJUT */
+function nextSlide(){
+if(typing){
+skipText();
+return;
+}
+if(current<stories.length-1){
+current++;
+renderSlide();
+}else{
+clearInterval(timer);
+clearInterval(dialogExpressionTimer);
+showScreen("ending");
+}
+}
+
+/* BUNGA BERMEKARAN */
+function bloomFlower(){
+const garden=document.getElementById("garden");
+garden.classList.remove("bloom");
+void garden.offsetWidth;
+setTimeout(function(){
+garden.classList.add("bloom");
+},100);
+
+document.getElementById("flowerTitle").textContent=
+"A Beautiful Flower For You! ♡";
+
+document.getElementById("flowerText").textContent=
+"Maritza Azizah, semoga hidupmu selalu dipenuhi cinta, keindahan, dan kebahagiaan. Happy Birthday! ♡";
+}
+</script>
+
+</body>
+</html>
